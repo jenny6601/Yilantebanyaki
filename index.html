@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宜蘭無菜單鐵板燒推薦表 (2026.01)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f8fafc;
+        }
+        .restaurant-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .restaurant-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .price-badge {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-800 mb-2">宜蘭無菜單鐵板燒推薦</h1>
+            <p class="text-slate-500">2026年1月最新資訊更新 | 節慶聚餐、約會指南</p>
+            <div class="mt-6 flex flex-wrap justify-center gap-2">
+                <span class="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-sm font-medium">#最難訂推薦：礁心Teppanyaki</span>
+                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">#人氣王：饗宴鐵板燒</span>
+                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">#高CP值：綻鐵板燒</span>
+            </div>
+        </header>
+
+        <!-- Search Bar -->
+        <div class="mb-8 relative max-w-md mx-auto">
+            <input type="text" id="searchInput" placeholder="搜尋餐廳名稱或區域..." 
+                class="w-full pl-4 pr-10 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-400 bg-white shadow-sm">
+            <div class="absolute right-3 top-3.5 text-slate-400">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- Restaurant Grid -->
+        <div id="restaurantGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Cards will be injected by JS -->
+        </div>
+
+        <!-- Footer Note -->
+        <footer class="mt-16 text-center text-slate-400 text-sm border-t pt-8">
+            <p>* 建議提早預訂，部分熱門餐廳建議使用 Inline 系統或提前一個月電話預約。</p>
+            <p>* 以上價格僅供參考，實際收費以現場公告為準。</p>
+            <p class="mt-2">© 2026 宜蘭美食攻略網</p>
+        </footer>
+    </div>
+
+    <script>
+        const restaurants = [
+            {
+                name: "饗宴鐵板燒",
+                address: "宜蘭縣五結鄉溪濱路二段263號",
+                maps: "https://www.google.com/maps/search/?api=1&query=饗宴鐵板燒",
+                social: "https://www.facebook.com/ShenYenTeppanyaki/",
+                price: "$1,990 ~ $3,980",
+                estPrice: "$2,200 ~ $4,400",
+                phone: "03-960-1777",
+                hours: "11:00-15:00, 17:00-22:00",
+                tag: "人氣王",
+                tagColor: "blue"
+            },
+            {
+                name: "東方紅鐵板創意料理",
+                address: "宜蘭縣礁溪鄉健康路36號",
+                maps: "https://www.google.com/maps/search/?api=1&query=東方紅鐵板創意料理",
+                social: "https://www.east-red.tw/",
+                price: "$2,000 ~ $3,500",
+                estPrice: "$2,200 ~ $3,850",
+                phone: "03-987-2699",
+                hours: "平日11:30-14:00/17:30-20:30, 假日11:30-15:30/17:30-22:00",
+                tag: "創意料理",
+                tagColor: "rose"
+            },
+            {
+                name: "礁心Teppanyaki",
+                address: "宜蘭縣礁溪鄉溫泉路62號",
+                maps: "https://www.google.com/maps/search/?api=1&query=礁心Teppanyaki",
+                social: "https://www.instagram.com/jiaoxin_teppanyaki/",
+                price: "$990 ~ $3,000",
+                estPrice: "$1,100 ~ $3,300",
+                phone: "03-988-6262",
+                hours: "12:00-14:00, 17:30-21:30 (週四公休)",
+                tag: "最難訂",
+                tagColor: "amber"
+            },
+            {
+                name: "明水然・樂-礁溪店",
+                address: "宜蘭縣礁溪鄉淇武蘭路110-7號2樓",
+                maps: "https://www.google.com/maps/search/?api=1&query=明水然樂礁溪店",
+                social: "https://www.facebook.com/minsuizenraku/",
+                price: "$1,600 ~ $2,400",
+                estPrice: "$1,760 ~ $2,640",
+                phone: "03-988-7003",
+                hours: "平日12:30-15:00/17:15-21:40, 假日11:15-15:40/17:15-21:40",
+                tag: "連鎖口碑",
+                tagColor: "indigo"
+            },
+            {
+                name: "奉鐵板",
+                address: "宜蘭縣宜蘭市聖後街220巷16號",
+                maps: "https://www.google.com/maps/search/?api=1&query=奉鐵板",
+                social: "https://www.facebook.com/fengteppanyaki/",
+                price: "$1,650 ~ $2,650",
+                estPrice: "$1,800 ~ $3,000",
+                phone: "03-953-1173",
+                hours: "11:00-20:00 (週一公休)",
+                tag: "質感知性",
+                tagColor: "emerald"
+            },
+            {
+                name: "晶饌鐵板創料理",
+                address: "宜蘭縣冬山鄉安農一路96號",
+                maps: "https://www.google.com/maps/search/?api=1&query=晶饌鐵板創料理",
+                social: "https://www.facebook.com/JingZhuanTeppanyaki/",
+                price: "$1,200 ~ $1,600",
+                estPrice: "$1,320 ~ $1,760",
+                phone: "03-957-7339",
+                hours: "11:30-14:00, 17:30-21:00",
+                tag: "環境優美",
+                tagColor: "cyan"
+            },
+            {
+                name: "盛世鐵板燒",
+                address: "宜蘭縣頭城鎮文化路313巷2弄8號",
+                maps: "https://www.google.com/maps/search/?api=1&query=盛世鐵板燒",
+                social: "https://www.instagram.com/shengshi_teppanyaki/",
+                price: "$1,500 ~ $2,500",
+                estPrice: "$1,650 ~ $2,750",
+                phone: "03-977-6828",
+                hours: "午餐12:00, 晚餐18:00 (週四公休)",
+                tag: "隱藏版",
+                tagColor: "violet"
+            },
+            {
+                name: "綻鐵板燒",
+                address: "宜蘭縣宜蘭市環市東路三段310號",
+                maps: "https://www.google.com/maps/search/?api=1&query=綻鐵板燒",
+                social: "https://www.facebook.com/ZhanTeppanyaki/",
+                price: "$680 ~ $980",
+                estPrice: "$750 ~ $1,100",
+                phone: "03-930-3630",
+                hours: "11:00-14:30, 17:00-20:30",
+                tag: "高CP值",
+                tagColor: "orange"
+            }
+        ];
+
+        const grid = document.getElementById('restaurantGrid');
+        const searchInput = document.getElementById('searchInput');
+
+        function displayRestaurants(filter = "") {
+            grid.innerHTML = "";
+            const filtered = restaurants.filter(r => 
+                r.name.toLowerCase().includes(filter.toLowerCase()) || 
+                r.address.toLowerCase().includes(filter.toLowerCase())
+            );
+
+            filtered.forEach(r => {
+                const card = document.createElement('div');
+                card.className = "restaurant-card bg-white rounded-2xl overflow-hidden border border-slate-100 flex flex-col";
+                card.innerHTML = `
+                    <div class="p-6 flex-grow">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-2 py-0.5 bg-${r.tagColor}-100 text-${r.tagColor}-700 rounded text-xs font-bold uppercase tracking-wider">${r.tag}</span>
+                            <div class="text-right">
+                                <p class="text-[10px] text-slate-400 uppercase font-bold">Base Price</p>
+                                <p class="text-lg font-bold text-slate-800">${r.price.split('~')[0]}+</p>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">${r.name}</h3>
+                        <p class="text-slate-500 text-sm mb-4 line-clamp-2 leading-relaxed">
+                            <svg class="w-4 h-4 inline-block mr-1 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            ${r.address}
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-400 font-medium">含服務費預估</span>
+                                <span class="text-slate-700 font-bold text-md">${r.estPrice}</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-400 font-medium">營業時間</span>
+                                <span class="text-slate-700 text-right text-xs leading-snug">${r.hours}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="px-6 pb-6 pt-0 mt-auto grid grid-cols-2 gap-3">
+                        <a href="tel:${r.phone}" class="flex items-center justify-center gap-2 py-2.5 bg-slate-50 text-slate-700 rounded-lg hover:bg-slate-100 transition-colors font-medium text-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            撥打電話
+                        </a>
+                        <a href="${r.maps}" target="_blank" class="flex items-center justify-center gap-2 py-2.5 price-badge text-white rounded-lg hover:opacity-90 transition-opacity font-medium text-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                            地圖導航
+                        </a>
+                        <a href="${r.social}" target="_blank" class="col-span-2 flex items-center justify-center gap-2 py-2 border border-slate-200 text-slate-500 rounded-lg hover:bg-slate-50 transition-colors text-xs">
+                            前往 官網 / 社群 查看最新菜單
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            displayRestaurants(e.target.value);
+        });
+
+        // Initial Display
+        displayRestaurants();
+    </script>
+</body>
+</html>
